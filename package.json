@@ -1,0 +1,48 @@
+{
+  "name": "vcard-excel",
+  "version": "0.1.0",
+  "description": "Convert vCard (.vcf 2.1/3.0/4.0) contacts to a spreadsheet table and back, with column matching, duplicate detection and Excel/CSV export.",
+  "keywords": [
+    "vcard",
+    "vcf",
+    "contacts",
+    "excel",
+    "xlsx",
+    "csv"
+  ],
+  "homepage": "https://unstuckfile.com/vcf-to-excel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leivorn/vcard-excel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leivorn/vcard-excel/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p . && node fix-ext.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "read-excel-file": "^9.3.20",
+    "write-excel-file": "^4.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
