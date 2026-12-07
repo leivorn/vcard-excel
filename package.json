@@ -1,6 +1,6 @@
 {
   "name": "vcard-excel",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Convert vCard (.vcf 2.1/3.0/4.0) contacts to a spreadsheet table and back, with column matching, duplicate detection and Excel/CSV export.",
   "keywords": [
     "vcard",

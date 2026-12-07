@@ -24,7 +24,16 @@ export function nameKey(c: Contact): string | null {
 export function duplicateSets(contacts: Contact[], keys: MatchKey[] = ALL_KEYS): number[][] {
   const keyOwner = new Map<string, number>();
   const parent = contacts.map((_, i) => i);
-  const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const find = (i: number): number => {
+    let r = i;
+    while (parent[r] !== r) r = parent[r];
+    while (parent[i] !== r) {
+      const next = parent[i];
+      parent[i] = r;
+      i = next;
+    }
+    return r;
+  };
   const union = (a: number, b: number) => {
     const ra = find(a);
     const rb = find(b);
